@@ -1,0 +1,71 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mongodb"
+  url      = env("DATABASE_URL")
+}
+
+model Student {
+  id    String @id @default(auto()) @map("_id") @db.ObjectId
+  name  String
+  email String @unique
+  age   Int?
+
+  status   Boolean  @default(true)
+  createAt DateTime @default(now())
+  updateAt DateTime @updatedAt
+
+  result Result?
+
+
+}
+
+model Result {
+  id    String @id @default(auto()) @map("_id") @db.ObjectId
+  marks Float
+  gpa   Float
+  grade String
+
+  studentId String @unique @db.ObjectId
+  student   Student @relation(fields: [studentId], references: [id])
+
+  status   Boolean  @default(true)
+  createAt DateTime @default(now())
+  updateAt DateTime @updatedAt
+}
+
+
+model Product {
+  id    String @id @default(auto()) @map("_id") @db.ObjectId
+
+  name String
+  price Int
+  stock Int
+  desc String
+
+  categoryId String @db.ObjectId 
+  category Category @relation(fields: [categoryId], references: [id])
+
+
+  status   Boolean  @default(true)
+  createAt DateTime @default(now())
+  updateAt DateTime @updatedAt
+}
+
+
+
+model Category {
+  id    String @id @default(auto()) @map("_id") @db.ObjectId
+
+  name String
+
+  products Product[]
+
+  
+
+  status   Boolean  @default(true)
+  createAt DateTime @default(now())
+  updateAt DateTime @updatedAt
+}
